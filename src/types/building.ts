@@ -52,6 +52,8 @@ export type BuildingData = {
   config: BuildingConfig;
   floors: Floor[];
   sectors: Sector[];
+  info: BuildingInfo;
+  visuals: BuildingVisual[];
 };
 
 export type BuildingConfig = {
@@ -60,4 +62,23 @@ export type BuildingConfig = {
   floorHeight: number;
   floorsAbove: number;
   floorsBelow: number;
+};
+
+export type BuildingInfo = {
+  summary: string;
+  highlights: string[];
+  facts: { label: string; value: string }[];
+  specs: string[];
+  location: {
+    region: string;
+    neighborhood: string;
+    city: string;
+  };
+};
+
+export type BuildingVisual = {
+  id: string;
+  src: string;
+  label: string;
+  kind: "photo" | "plan";
 };

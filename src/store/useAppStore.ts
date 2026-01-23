@@ -7,7 +7,7 @@ import {
 import { storage } from "@/lib/storage";
 import type { ChecklistItemResponse, ChecklistFieldValue } from "@/types/building";
 
-export type PanelTab = "visao" | "checklist" | "funcionamento" | "pendencias";
+export type PanelTab = "visao" | "checklist" | "funcionamento" | "pendencias" | "galeria";
 
 export type ChecklistState = Record<string, Record<string, ChecklistItemResponse>>;
 

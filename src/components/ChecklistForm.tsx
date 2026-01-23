@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import type { ChecklistField, ChecklistItem } from "@/types/building";
 import { useAppStore } from "@/store/useAppStore";
 
@@ -103,14 +104,47 @@ function FieldInput({
 }
 
 export default function ChecklistForm({ sectorId, items }: ChecklistFormProps) {
+  const formRef = useRef<HTMLDivElement>(null);
+  const pendingScrollTop = useRef<number | null>(null);
   const responses = useAppStore(
     (state) => state.checklistBySector[sectorId] ?? {}
   );
   const setChecklistValue = useAppStore((state) => state.setChecklistValue);
   const setChecklistNotes = useAppStore((state) => state.setChecklistNotes);
 
+  const captureScrollTop = () => {
+    const container = formRef.current?.closest(
+      "[data-scroll-container]"
+    ) as HTMLElement | null;
+    if (!container) {
+      pendingScrollTop.current = null;
+      return;
+    }
+    pendingScrollTop.current = container.scrollTop;
+  };
+
+  const withScrollLock = (action: () => void) => {
+    const container = formRef.current?.closest(
+      "[data-scroll-container]"
+    ) as HTMLElement | null;
+    if (!container) {
+      action();
+      return;
+    }
+    const scrollTop = pendingScrollTop.current ?? container.scrollTop;
+    pendingScrollTop.current = null;
+    action();
+    requestAnimationFrame(() => {
+      container.scrollTop = scrollTop;
+    });
+  };
+
   return (
-    <div className="flex flex-col gap-4">
+    <div
+      ref={formRef}
+      className="flex flex-col gap-4"
+      onPointerDownCapture={captureScrollTop}
+    >
       {items.map((item) => {
         const current = responses[item.id] ?? { fields: {}, notes: "" };
         return (
@@ -138,7 +172,9 @@ export default function ChecklistForm({ sectorId, items }: ChecklistFormProps) {
                       value={current.fields?.[field.id]}
                       name={`${sectorId}-${item.id}-${field.id}`}
                       onChange={(value) =>
-                        setChecklistValue(sectorId, item.id, field.id, value)
+                        withScrollLock(() =>
+                          setChecklistValue(sectorId, item.id, field.id, value)
+                        )
                       }
                     />
                   </div>

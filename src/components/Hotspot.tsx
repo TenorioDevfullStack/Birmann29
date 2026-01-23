@@ -62,8 +62,8 @@ export default function Hotspot({
         />
       </mesh>
       {(hovered || active || highlighted) && (
-        <Html center distanceFactor={10}>
-          <div className="rounded-full border border-white/20 bg-black/70 px-3 py-1 text-xs uppercase tracking-[0.2em] text-white">
+        <Html center distanceFactor={10} zIndexRange={[10, 0]}>
+          <div className="rounded-full border border-white/20 bg-black/70 px-3 py-1 text-xs uppercase tracking-[0.2em] text-white pointer-events-none">
             {label}
           </div>
         </Html>

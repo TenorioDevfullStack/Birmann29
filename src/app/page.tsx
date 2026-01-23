@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import BuildingScene from "@/components/BuildingScene";
 import SidePanel from "@/components/SidePanel";
-import { building, floors, sectors } from "@/data/building";
+import { building, buildingInfo, floors, sectors } from "@/data/building";
 import { useAppStore } from "@/store/useAppStore";
 import type { HotspotPosition } from "@/types/building";
 
@@ -60,6 +60,17 @@ export default function Home() {
     }
   }, [selectedSector]);
 
+  const factMap = useMemo(
+    () => Object.fromEntries(buildingInfo.facts.map((fact) => [fact.label, fact.value])),
+    [buildingInfo]
+  );
+  const overviewCards = [
+    { label: "Ano de construção", value: factMap["Ano de construção"] ?? "-" },
+    { label: "Andares", value: factMap["Andares"] ?? "-" },
+    { label: "Vagas totais", value: factMap["Vagas totais"] ?? "-" },
+    { label: "Setores mapeados", value: String(sectors.length) }
+  ];
+
   return (
     <main className="min-h-screen gap-6 p-4 lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:p-8">
       <section className="flex flex-col gap-4">
@@ -72,9 +83,12 @@ export default function Home() {
               <h1 className="mt-2 font-display text-3xl text-white lg:text-4xl">
                 Mapa Operacional 3D - V2
               </h1>
-              <p className="mt-3 max-w-2xl text-sm text-muted">
-                Navegue pelos pavimentos, filtre ativos e gere relatórios
-                completos direto do navegador.
+              <p className="mt-3 max-w-3xl text-sm text-muted">
+                {buildingInfo.summary}
+              </p>
+              <p className="mt-3 text-xs uppercase tracking-[0.3em] text-muted">
+                {buildingInfo.location.region} · {buildingInfo.location.neighborhood} ·{" "}
+                {buildingInfo.location.city}
               </p>
             </div>
             <button
@@ -86,7 +100,7 @@ export default function Home() {
           </div>
         </header>
 
-        <div className="relative flex-1 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#111b26] via-[#0b1118] to-[#0a0f14] shadow-deep">
+        <div className="relative h-[55vh] min-h-[320px] max-h-[680px] overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#111b26] via-[#0b1118] to-[#0a0f14] shadow-deep lg:h-[68vh] lg:min-h-[520px]">
           <div className="absolute inset-0">
             <BuildingScene
               sectors={sectors}
@@ -115,31 +129,20 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-panel/70 p-4">
-            <p className="text-xs uppercase tracking-[0.3em] text-muted">
-              Pavimentos
-            </p>
-            <p className="mt-2 font-display text-2xl text-white">
-              16 + subsolos
-            </p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-panel/70 p-4">
-            <p className="text-xs uppercase tracking-[0.3em] text-muted">
-              Setores mapeados
-            </p>
-            <p className="mt-2 font-display text-2xl text-white">
-              {sectors.length}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-panel/70 p-4">
-            <p className="text-xs uppercase tracking-[0.3em] text-muted">
-              Checklist
-            </p>
-            <p className="mt-2 text-sm text-muted">
-              Salvamento local e exportação em PDF.
-            </p>
-          </div>
+        <div className="grid gap-4 lg:grid-cols-4">
+          {overviewCards.map((card) => (
+            <div
+              key={card.label}
+              className="rounded-2xl border border-white/10 bg-panel/70 p-4"
+            >
+              <p className="text-xs uppercase tracking-[0.3em] text-muted">
+                {card.label}
+              </p>
+              <p className="mt-2 font-display text-2xl text-white">
+                {card.value}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -147,6 +150,8 @@ export default function Home() {
         sector={selectedSector}
         floors={floors}
         searchResults={searchResults}
+        buildingName={building.name}
+        buildingInfo={buildingInfo}
         open={panelOpen}
         onClose={() => setPanelOpen(false)}
         onSelectSector={(id) => selectSector(id)}

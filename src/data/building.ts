@@ -11,14 +11,147 @@ const config = {
 const levelY = (level: number) => level * config.floorHeight;
 const frontZ = config.depth / 2 + 0.6;
 
+const typicalFloorLevels = Array.from({ length: 15 }, (_, index) => index + 1);
+const typicalFloorAssets = [
+  "Escadas de emergência",
+  "Halls de elevadores (social/serviço)",
+  "Shaft de elétrica",
+  "Fancoils"
+];
+const typicalFloors = typicalFloorLevels.map((level) => ({
+  id: `andar-${level}`,
+  label: `${level}º Andar`,
+  level
+}));
+const typicalSectors = typicalFloorLevels.map((level) => ({
+  id: `andar-${level}`,
+  name: `${level}º ANDAR`,
+  label: `${level}º Andar`,
+  level,
+  assets: typicalFloorAssets,
+  howItWorks: "Informação operacional não cadastrada nesta versão.",
+  hotspot: { x: -2.1, y: levelY(level), z: frontZ },
+  checklist: []
+}));
+const subsoloLighting = "Quadros de iluminação";
+
+const buildingInfoData = {
+  summary:
+    "Edifício corporativo na região da Faria Lima (Itaim Bibi) com 15 andares de escritórios e 16º pavimento técnico. Lajes entre 1.164 e 1.631 m² (aprox. 1.400 m²), certificação Green Building e 730 vagas de estacionamento.",
+  highlights: [
+    "15 andares de escritórios + 16º técnico, com heliponto para 6 t.",
+    "Lajes livres com flexibilidade de layout e possibilidade de subdivisão.",
+    "8 elevadores sociais + 1 elevador de carga (3 m de altura interna).",
+    "Ar-condicionado central com produção noturna de água gelada.",
+    "Segurança com CFTV, controle de acesso e central 24 h.",
+    "Fachada em granito cinza importado e classificação Buildings A."
+  ],
+  facts: [
+    { label: "Ano de construção", value: "1999" },
+    { label: "Andares", value: "15 (escritórios) + 16º técnico" },
+    { label: "Áreas por andar", value: "1.164 a 1.631 m²" },
+    { label: "Conjuntos por andar", value: "2" },
+    { label: "Vagas por andar", value: "40" },
+    { label: "Vagas totais", value: "730" }
+  ],
+  specs: [
+    "Ar-condicionado central",
+    "Piso elevado",
+    "Forro modular",
+    "Controle de acesso",
+    "Sistema de automação predial",
+    "Estacionamento com manobrista",
+    "Heliponto com capacidade para 6 toneladas",
+    "Segurança patrimonial",
+    "Sistema de prevenção e combate a incêndios",
+    "CFTV",
+    "Gerador para as áreas comuns",
+    "Luminárias",
+    "Docas",
+    "Depósito"
+  ],
+  location: {
+    region: "Faria Lima",
+    neighborhood: "Itaim Bibi",
+    city: "São Paulo - SP"
+  }
+};
+
+const buildingVisualsData = [
+  {
+    id: "foto-01",
+    src: "/imagens/birmann-foto-01.webp",
+    label: "Foto 01",
+    kind: "photo"
+  },
+  {
+    id: "foto-02",
+    src: "/imagens/birmann-foto-02.webp",
+    label: "Foto 02",
+    kind: "photo"
+  },
+  {
+    id: "foto-03",
+    src: "/imagens/birmann-foto-03.webp",
+    label: "Foto 03",
+    kind: "photo"
+  },
+  {
+    id: "foto-04",
+    src: "/imagens/birmann-foto-04.webp",
+    label: "Foto 04",
+    kind: "photo"
+  },
+  {
+    id: "foto-05",
+    src: "/imagens/birmann-foto-05.webp",
+    label: "Foto 05",
+    kind: "photo"
+  },
+  {
+    id: "foto-06",
+    src: "/imagens/birmann-foto-06.webp",
+    label: "Foto 06",
+    kind: "photo"
+  },
+  {
+    id: "foto-07",
+    src: "/imagens/birmann-foto-07.webp",
+    label: "Foto 07",
+    kind: "photo"
+  },
+  {
+    id: "foto-08",
+    src: "/imagens/birmann-foto-08.webp",
+    label: "Foto 08",
+    kind: "photo"
+  },
+  {
+    id: "planta-01",
+    src: "/imagens/birmann-planta-01.png",
+    label: "Planta 01",
+    kind: "plan"
+  },
+  {
+    id: "planta-02",
+    src: "/imagens/birmann-planta-02.png",
+    label: "Planta 02",
+    kind: "plan"
+  }
+];
+
 export const building: BuildingData = {
   name: "Birmann 29",
   config,
+  info: buildingInfoData,
+  visuals: buildingVisualsData,
   floors: [
     { id: "cobertura-16", label: "16º Andar", level: 16 },
-    { id: "pavimentos-tipo", label: "Pavimentos Tipo (1º ao 15º)", level: 8 },
+    ...typicalFloors.slice().reverse(),
     { id: "terreo", label: "Térreo", level: 0 },
     { id: "subsolo-1", label: "1º Subsolo", level: -1 },
+    { id: "subsolo-2", label: "2º Subsolo", level: -2 },
+    { id: "subsolo-3", label: "3º Subsolo", level: -3 },
     { id: "subsolo-4", label: "4º Subsolo", level: -4 },
     { id: "subsolo-5", label: "5º Subsolo", level: -5 },
     { id: "subsolo-6", label: "6º Subsolo (Freático)", level: -6 }
@@ -218,6 +351,7 @@ export const building: BuildingData = {
         }
       ]
     },
+    ...typicalSectors.slice().reverse(),
     {
       id: "subsolo-1",
       name: "1º SUBSOLO (Elétrica pesada)",
@@ -228,7 +362,8 @@ export const building: BuildingData = {
         "CAG 1 (3 chillers)",
         "Cubículo de medição",
         "Gerador 1",
-        "Tanque Diesel 1"
+        "Tanque Diesel 1",
+        subsoloLighting
       ],
       howItWorks:
         "Subestação1 alimenta distribuição principal; CAG1 com 3 chillers para climatização; cubículo mede/segmenta; gerador1 atende área comum.",
@@ -404,12 +539,33 @@ export const building: BuildingData = {
       ]
     },
     {
+      id: "subsolo-2",
+      name: "2º SUBSOLO",
+      label: "2º Subsolo",
+      level: -2,
+      assets: [subsoloLighting],
+      howItWorks: "Informação operacional não cadastrada nesta versão.",
+      hotspot: { x: 0.6, y: levelY(-2), z: frontZ },
+      checklist: []
+    },
+    {
+      id: "subsolo-3",
+      name: "3º SUBSOLO",
+      label: "3º Subsolo",
+      level: -3,
+      assets: [subsoloLighting],
+      howItWorks: "Informação operacional não cadastrada nesta versão.",
+      hotspot: { x: -0.6, y: levelY(-3), z: frontZ },
+      checklist: []
+    },
+    {
       id: "subsolo-4",
       name: "4º SUBSOLO",
       label: "4º Subsolo",
       level: -4,
       assets: [
-        "Casa de bombas de água potável (pressurização, bombas Grundfos, painel eletroeletrônico)"
+        "Casa de bombas de água potável (pressurização, bombas Grundfos, painel eletroeletrônico)",
+        subsoloLighting
       ],
       howItWorks:
         "pressurização mantém pressão na rede potável do prédio, operação automática por demanda.",
@@ -516,7 +672,8 @@ export const building: BuildingData = {
       assets: [
         "Casa de bombas de incêndio",
         "Casa de bombas de água de reuso e esgoto",
-        "Tanque geral de diesel"
+        "Tanque geral de diesel",
+        subsoloLighting
       ],
       howItWorks:
         "bombas de incêndio garantem pressão e vazão; reuso/esgoto fazem recalque; tanque geral garante autonomia dos geradores.",
@@ -646,7 +803,8 @@ export const building: BuildingData = {
         "Caixas de água bruta e tratada",
         "Tratamento",
         "Comutação Sabesp quando nível baixo",
-        "Água tratada alimenta torres"
+        "Água tratada alimenta torres",
+        subsoloLighting
       ],
       howItWorks:
         "captação do lençol freático -> caixa bruta -> tratamento -> caixa tratada -> alimentação torres; fallback Sabesp quando necessário.",
@@ -748,21 +906,10 @@ export const building: BuildingData = {
       howItWorks: "Informação operacional não cadastrada nesta versão.",
       hotspot: { x: 2.1, y: levelY(0), z: frontZ },
       checklist: []
-    },
-    {
-      id: "pavimentos-tipo",
-      name: "PAVIMENTOS TIPO (1º ao 15º)",
-      label: "Pavimentos Tipo",
-      level: 8,
-      assets: [
-        "Escadas de emergência",
-        "Halls de elevadores (social/serviço)"
-      ],
-      howItWorks: "Informação operacional não cadastrada nesta versão.",
-      hotspot: { x: -2.1, y: levelY(8), z: frontZ },
-      checklist: []
     }
   ]
 };
 
 export const { config: buildingConfig, sectors, floors } = building;
+export const buildingInfo = buildingInfoData;
+export const buildingVisuals = buildingVisualsData;

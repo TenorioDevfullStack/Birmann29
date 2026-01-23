@@ -5,7 +5,7 @@ import type { Floor } from "@/types/building";
 type FloorSelectorProps = {
   floors: Floor[];
   selectedId: string | null;
-  onSelect: (id: string) => void;
+  onSelect: (id: string | null) => void;
 };
 
 export default function FloorSelector({
@@ -24,7 +24,7 @@ export default function FloorSelector({
           <button
             key={floor.id}
             type="button"
-            onClick={() => onSelect(floor.id)}
+            onClick={() => onSelect(active ? null : floor.id)}
             className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm transition ${
               active
                 ? "border-accent text-accent"
