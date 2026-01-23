@@ -491,10 +491,11 @@ export default function SidePanel({
           open ? "translate-y-0" : "translate-y-full"
         }`}
       >
-        <div className="surface max-h-[85vh] rounded-t-3xl">
+        <div className="surface max-h-[85vh] overflow-hidden rounded-t-3xl flex flex-col">
           <div
-            className="h-full overflow-y-auto p-5"
+            className="flex-1 overflow-y-auto overscroll-contain p-5 pb-8"
             data-scroll-container
+            style={{ WebkitOverflowScrolling: 'touch' }}
           >
             {panelBody}
           </div>
