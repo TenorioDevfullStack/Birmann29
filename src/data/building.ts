@@ -82,61 +82,61 @@ const buildingVisualsData = [
     id: "foto-01",
     src: "/imagens/birmann-foto-01.webp",
     label: "Foto 01",
-    kind: "photo"
+    kind: "photo" as const
   },
   {
     id: "foto-02",
     src: "/imagens/birmann-foto-02.webp",
     label: "Foto 02",
-    kind: "photo"
+    kind: "photo" as const
   },
   {
     id: "foto-03",
     src: "/imagens/birmann-foto-03.webp",
     label: "Foto 03",
-    kind: "photo"
+    kind: "photo" as const
   },
   {
     id: "foto-04",
     src: "/imagens/birmann-foto-04.webp",
     label: "Foto 04",
-    kind: "photo"
+    kind: "photo" as const
   },
   {
     id: "foto-05",
     src: "/imagens/birmann-foto-05.webp",
     label: "Foto 05",
-    kind: "photo"
+    kind: "photo" as const
   },
   {
     id: "foto-06",
     src: "/imagens/birmann-foto-06.webp",
     label: "Foto 06",
-    kind: "photo"
+    kind: "photo" as const
   },
   {
     id: "foto-07",
     src: "/imagens/birmann-foto-07.webp",
     label: "Foto 07",
-    kind: "photo"
+    kind: "photo" as const
   },
   {
     id: "foto-08",
     src: "/imagens/birmann-foto-08.webp",
     label: "Foto 08",
-    kind: "photo"
+    kind: "photo" as const
   },
   {
     id: "planta-01",
     src: "/imagens/birmann-planta-01.png",
     label: "Planta 01",
-    kind: "plan"
+    kind: "plan" as const
   },
   {
     id: "planta-02",
     src: "/imagens/birmann-planta-02.png",
     label: "Planta 02",
-    kind: "plan"
+    kind: "plan" as const
   }
 ];
 
