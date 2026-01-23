@@ -17,7 +17,7 @@ type SidePanelProps = {
   buildingInfo: BuildingInfo;
   open: boolean;
   onClose: () => void;
-  onSelectSector: (id: string) => void;
+  onSelectSector: (id: string | null) => void;
 };
 
 const tabs = [
