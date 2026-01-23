@@ -16,6 +16,7 @@ type BuildingSceneProps = {
   cutMode: boolean;
   focusTarget: HotspotPosition | null;
   onSelect: (id: string) => void;
+  panelOpen: boolean;
 };
 
 type FocusState = {
@@ -143,6 +144,7 @@ export default function BuildingScene({
   cutMode,
   focusTarget,
   onSelect,
+  panelOpen
 }: BuildingSceneProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [webGLSupported, setWebGLSupported] = useState(true);
@@ -221,12 +223,20 @@ export default function BuildingScene({
       {sectors.map((sector) => {
         const highlighted = highlightedSectorIds.includes(sector.id);
         const dimmed = searchActive && !highlighted;
+        const isActive = sector.id === selectedSectorId;
+        
+        // Se este setor estiver ativo e o painel aberto, não renderizamos o hotspot
+        // para não atrapalhar a visualização, já que a malha do piso já fica destacada
+        if (isActive && panelOpen) {
+          return null;
+        }
+
         return (
           <Hotspot
             key={sector.id}
             position={[sector.hotspot.x, sector.hotspot.y, sector.hotspot.z]}
             label={sector.label}
-            active={sector.id === selectedSectorId}
+            active={isActive}
             highlighted={highlighted}
             dimmed={dimmed}
             onSelect={() => onSelect(sector.id)}

@@ -109,6 +109,7 @@ export default function Home() {
               cutMode={cutMode}
               focusTarget={focusTarget}
               onSelect={selectSector}
+              panelOpen={panelOpen}
             />
           </div>
           <div className="pointer-events-none absolute left-4 top-4 rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs uppercase tracking-[0.2em] text-white">
