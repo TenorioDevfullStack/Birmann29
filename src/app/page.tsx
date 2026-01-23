@@ -115,15 +115,35 @@ export default function Home() {
           <div className="pointer-events-none absolute left-4 top-4 rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs uppercase tracking-[0.2em] text-white">
             Hotspots ativos: {sectors.length}
           </div>
-          <div className="pointer-events-none absolute bottom-4 left-4 flex flex-wrap gap-3">
-            <div className="rounded-full border border-white/10 bg-black/50 px-3 py-2 text-xs uppercase tracking-[0.2em] text-muted">
-              Arraste para orbitar
+          <div className="pointer-events-none absolute bottom-4 left-4 flex flex-col gap-2">
+            {/* Controles Desktop */}
+            <div className="hidden lg:flex flex-wrap gap-3">
+              <div className="rounded-full border border-white/10 bg-black/50 px-3 py-2 text-xs uppercase tracking-[0.2em] text-muted">
+                Clique + Arraste para girar
+              </div>
+              <div className="rounded-full border border-white/10 bg-black/50 px-3 py-2 text-xs uppercase tracking-[0.2em] text-muted">
+                Scroll para zoom
+              </div>
+              <div className="rounded-full border border-white/10 bg-black/50 px-3 py-2 text-xs uppercase tracking-[0.2em] text-muted">
+                Shift + Arraste para mover
+              </div>
             </div>
-            <div className="rounded-full border border-white/10 bg-black/50 px-3 py-2 text-xs uppercase tracking-[0.2em] text-muted">
-              Scroll para zoom
+
+            {/* Controles Mobile */}
+            <div className="lg:hidden flex flex-col items-start gap-2 text-[10px]">
+              <div className="rounded-full border border-white/10 bg-black/50 px-3 py-2 uppercase tracking-[0.1em] text-muted">
+                1 Dedo: Girar 360°
+              </div>
+              <div className="rounded-full border border-white/10 bg-black/50 px-3 py-2 uppercase tracking-[0.1em] text-muted">
+                2 Dedos: Mover (Cima/Baixo)
+              </div>
+              <div className="rounded-full border border-white/10 bg-black/50 px-3 py-2 uppercase tracking-[0.1em] text-muted">
+                Pinça: Zoom
+              </div>
             </div>
+
             {cutMode ? (
-              <div className="rounded-full border border-accent/40 bg-accent/10 px-3 py-2 text-xs uppercase tracking-[0.2em] text-accent">
+              <div className="rounded-full border border-accent/40 bg-accent/10 px-3 py-2 text-xs uppercase tracking-[0.2em] text-accent self-start">
                 Corte ativo
               </div>
             ) : null}
